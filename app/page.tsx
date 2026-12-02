@@ -1,7 +1,7 @@
 import { getAllTools } from "@/lib/github";
 import ToolsClient from "@/components/ToolsClient";
 
-export const revalidate = 3600; // ISR: rebuild every hour
+export const revalidate = 86400; // ISR: rebuild once a day (tools are generated nightly)
 
 export default async function HomePage() {
   const data = await getAllTools();

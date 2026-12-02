@@ -42,14 +42,13 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
+  // Only routes that need the login session. Public pages skip middleware so
+  // they can be served from the cache without running server code.
   matcher: [
-    /*
-     * Match all request paths except:
-     * - _next/static (static files)
-     * - _next/image (image optimization)
-     * - favicon.ico, public files
-     * - api/auth/callback (needs to run before session exists)
-     */
-    "/((?!_next/static|_next/image|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$|api/auth/callback).*)",
+    "/profile/:path*",
+    "/login",
+    "/admin/:path*",
+    "/api/profile/:path*",
+    "/api/admin/:path*",
   ],
 };

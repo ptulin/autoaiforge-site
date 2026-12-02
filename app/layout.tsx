@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { createSupabaseServerClient } from "@/lib/supabase-server";
+import AuthNavButton from "@/components/AuthNavButton";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -22,20 +22,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  // Read current session server-side so header shows correct Login/Profile state
-  let userEmail: string | null = null;
-  try {
-    const supabase = await createSupabaseServerClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    userEmail = user?.email ?? null;
-  } catch {
-    // Silently ignore auth errors (e.g., missing anon key in dev)
-  }
+  // Login state is read in the browser (AuthNavButton) so pages stay cacheable.
 
   return (
     <html lang="en" className="dark">
@@ -62,12 +52,7 @@ export default async function RootLayout({
               >
                 Contact
               </Link>
-              <Link
-                href={userEmail ? "/profile" : "/login"}
-                className="text-sm font-medium bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg transition-colors"
-              >
-                {userEmail ? "My Profile" : "Login"}
-              </Link>
+              <AuthNavButton />
             </div>
           </div>
         </nav>

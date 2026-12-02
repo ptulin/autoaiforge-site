@@ -28,7 +28,7 @@ const INDEX_URL =
 
 export async function getAllTools(): Promise<ToolsIndex> {
   try {
-    const res = await fetch(INDEX_URL, { next: { revalidate: 3600 } });
+    const res = await fetch(INDEX_URL, { next: { revalidate: 86400 } });
     if (!res.ok) throw new Error(`GitHub fetch failed: ${res.status}`);
     return await res.json();
   } catch {

@@ -8,7 +8,13 @@ import ToolActions from "@/components/ToolActions";
 import ToolStatsClient from "@/components/ToolStatsClient";
 import { getSupabaseAdmin } from "@/lib/supabase";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
+
+// Empty list: pages are not built ahead of time, but each one is cached on its
+// first visit and rebuilt at most once a day (ISR), instead of on every request.
+export async function generateStaticParams() {
+  return [];
+}
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://aitools.disruptiveexperience.com";
@@ -75,7 +81,7 @@ export async function generateMetadata({ params }: Props) {
 
 async function getReadme(url: string): Promise<string | null> {
   try {
-    const res = await fetch(url, { next: { revalidate: 3600 } });
+    const res = await fetch(url, { next: { revalidate: 86400 } });
     if (!res.ok) return null;
     return await res.text();
   } catch {
@@ -89,7 +95,7 @@ async function getCode(tool: Tool): Promise<string | null> {
       .replace("github.com", "raw.githubusercontent.com")
       .replace("/tree/", "/")
       + `/${tool.tool_name}.py`;
-    const res = await fetch(codeUrl, { next: { revalidate: 3600 } });
+    const res = await fetch(codeUrl, { next: { revalidate: 86400 } });
     if (!res.ok) return null;
     return await res.text();
   } catch {
